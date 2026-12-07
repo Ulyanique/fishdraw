@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { dist, get_bbox, seg_isect, poly_union, clip, resample, pt_seg_dist, approx_poly_dp } = require('../lib/geometry');
+const { dist, get_bbox, seg_isect, poly_bridge, poly_union, clip, resample, pt_seg_dist, approx_poly_dp } = require('../lib/geometry');
 const fishdraw = require('../fishdraw.js');
 
 test('geometry primitives handle basic finite inputs', () => {
@@ -15,6 +15,13 @@ test('segment intersection returns its location and normalized offsets', () => {
   assert.equal(intersection.s, 0.5);
   assert.deepEqual(intersection.xy, [5, 0]);
   assert.equal(seg_isect(0, 0, 10, 0, 0, 1, 10, 1), null);
+});
+
+test('polygon bridging remains available through the geometry facade', () => {
+  const first = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  const second = [[3, 0], [4, 0], [4, 1], [3, 1]];
+  assert.deepEqual(poly_bridge(first, second), [first[0], ...second, ...first.slice(1)]);
+  assert.deepEqual(poly_union(first, second), poly_bridge(first, second));
 });
 
 test('polygon union traces the outline of overlapping rectangles', () => {
