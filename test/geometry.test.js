@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { dist, get_bbox, seg_isect, poly_bridge, poly_union, clip, resample, pt_seg_dist, approx_poly_dp } = require('../lib/geometry');
+const { dist, get_bbox, seg_isect, poly_bridge, poly_union, clip, isect_circ_line, resample, pt_seg_dist, approx_poly_dp } = require('../lib/geometry');
 const fishdraw = require('../fishdraw.js');
 
 test('geometry primitives handle basic finite inputs', () => {
@@ -40,6 +40,11 @@ test('polygon clipping splits a crossing line at the polygon boundary', () => {
   assert.deepEqual(result.true[0][0], [0, 5]);
   assert.ok(Math.abs(result.true[0][1][0] - 10) < 1e-9);
   assert.equal(result.true[0][1][1], 5);
+});
+
+test('circle-line intersection helper remains available through the geometry facade', () => {
+  assert.equal(isect_circ_line(0, 0, 1, 0, 0, 2, 0), 0.5);
+  assert.equal(isect_circ_line(0, 0, 1, 2, 0, 3, 0), null);
 });
 
 test('resampling preserves endpoints and safely skips repeated vertices', () => {
