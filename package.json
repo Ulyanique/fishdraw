@@ -4,7 +4,8 @@
   "private": true,
   "description": "Procedurally generated, plotter-friendly fish drawings",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "dev": "node server.js"
   },
   "engines": {
     "node": ">=18"

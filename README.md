@@ -8,6 +8,14 @@ Procedurally generated fish drawings. [Demo](https://fishdraw.glitch.me/)
 - Outputs plotter-friendly polylines as SVG, animated SVG, JSON, CSV, or PostScript.
 - Runs as a standalone JavaScript file with no runtime dependencies.
 
+## Local preview
+
+```sh
+npm run dev
+```
+
+This starts the minimal local preview on port `4173`; set `PORT` to use another port. The preview uses the existing generator API and can download the resulting SVG.
+
 ## Usage
 
 ```sh
@@ -35,6 +43,7 @@ console.log(draw_svg(polylines));
 ## Project layout
 
 - `fishdraw.js` is the backwards-compatible CommonJS entry point and CLI launcher.
+- `server.js` serves the minimal local preview and SVG-generation endpoint.
 - `lib/random.js` and `lib/seed.js` own seeded randomness and Perlin noise.
 - `lib/geometry.js` contains shared geometry and clipping algorithms.
 - `lib/patterns.js`, `lib/body.js`, `lib/appendages.js`, and `lib/fish.js` build the fish from reusable drawing primitives.

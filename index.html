@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fishdraw</title>
+  <style>
+    :root {
+      color: #17262b;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(760px, calc(100% - 32px)); margin: 52px auto; }
+    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+    p { margin: 0 0 28px; color: #59676b; font-size: 14px; line-height: 1.5; }
+    form { display: flex; align-items: end; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid #d8dfe0; }
+    label { display: grid; gap: 7px; flex: 1; color: #526166; font-size: 12px; }
+    input { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #aeb9bc; border-radius: 3px; color: #17262b; background: #fff; font: inherit; }
+    input:focus { outline: 2px solid #607d86; outline-offset: 1px; }
+    button { min-height: 38px; padding: 0 14px; border: 1px solid #263e46; border-radius: 3px; background: #263e46; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+    button:hover:not(:disabled) { background: #172f37; }
+    button:disabled { opacity: .5; cursor: default; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 14px 0; }
+    #status { color: #68767a; font-size: 12px; }
+    #download { background: #fff; color: #263e46; }
+    #download:hover:not(:disabled) { background: #f3f6f6; }
+    #preview { display: grid; min-height: 240px; place-items: center; border: 1px solid #d8dfe0; background: #fffefa; }
+    #fish { display: block; width: 100%; height: auto; }
+    @media (max-width: 520px) {
+      main { margin-top: 28px; }
+      form { align-items: stretch; flex-direction: column; }
+      form button { width: 100%; }
+      #preview { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>fishdraw</h1>
+    <p>Generate a plotter-friendly fish drawing from a text seed. The same seed recreates the same fish.</p>
+    <form id="generator">
+      <label for="seed">Seed
+        <input id="seed" name="seed" value="Pacific lanternfish" maxlength="80" autocomplete="off" required>
+      </label>
+      <button id="generate" type="submit">Generate</button>
+    </form>
+    <div class="toolbar">
+      <span id="status" role="status" aria-live="polite">Enter a seed and generate a drawing.</span>
+      <button id="download" type="button" disabled>Download SVG</button>
+    </div>
+    <div id="preview" aria-label="Fish drawing preview"></div>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('generator');
+      const seedField = document.getElementById('seed');
+      const generateButton = document.getElementById('generate');
+      const downloadButton = document.getElementById('download');
+      const status = document.getElementById('status');
+      const preview = document.getElementById('preview');
+      let svgBlob = null;
+      let previewUrl = null;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        generateButton.disabled = true;
+        status.textContent = 'Generating…';
+        try {
+          const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ seed: seedField.value.trim() })
+          });
+          if (!response.ok) {
+            const result = await response.json();
+            throw new Error(result.error || 'Could not generate fish.');
+          }
+          svgBlob = await response.blob();
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(svgBlob);
+          preview.replaceChildren(Object.assign(document.createElement('img'), {
+            id: 'fish',
+            src: previewUrl,
+            alt: `Generated fish for seed ${seedField.value.trim()}`
+          }));
+          downloadButton.disabled = false;
+          status.textContent = `Generated with seed “${seedField.value.trim()}”.`;
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          generateButton.disabled = false;
+        }
+      });
+
+      downloadButton.addEventListener('click', () => {
+        if (!svgBlob) return;
+        const url = URL.createObjectURL(svgBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `fishdraw-${seedField.value.trim().replace(/[^a-z0-9_-]+/gi, '-').toLowerCase() || 'fish'}.svg`;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      form.requestSubmit();
+    })();
+  </script>
+</body>
+</html>
