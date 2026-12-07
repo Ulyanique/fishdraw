@@ -49,7 +49,7 @@ console.log(draw_svg(polylines));
 - `lib/patterns.js` composes sampling, hatching, and scale-pattern modules; `scale-mesh.js` builds scale layouts. `body.js`, `fins.js`, and `head.js` provide shape primitives. `fin-specials.js` handles finlets and adipose fins; `head-features.js` builds the mouth, eyes, teeth, jaw, and barbels used by the head.
 - `lib/fish.js` orchestrates `fish-contour.js`, `fish-fins.js`, and `fish-details.js` to assemble each drawing.
 - `lib/parameters.js` generates fish parameters from seeded randomness, with baseline values in `lib/parameter-defaults.js`; `lib/binomen.js` generates names from tables in `lib/binomen-data.js`.
-- `lib/vector-font.js` parses the glyph data in `lib/font-data.js`; `lib/renderers.js` handles SVG, animation, PostScript, and final cleanup.
+- `lib/vector-font.js` parses the glyph data in `lib/font-data.js`; `lib/renderers.js` composes SVG/SMIL/PostScript exporters with drawing reframe and cleanup modules.
 - `lib/create-engine.js` composes those modules into the public API; `lib/cli.js` handles command-line parsing.
 
 The public API and CLI output formats remain compatible with the single-file version.
