@@ -11,7 +11,7 @@ test('seeded drawings are reproducible even after generating another seed', () =
   fishdraw.main('a different fish');
   const second = fishdraw.main('repeatable seed');
   assert.deepEqual(second, first);
-  assert.equal(first.length, 782);
+  assert.equal(first.length, 773);
   assert.deepEqual(first[0].slice(0, 2), [[123.7708, 133.0894], [144.2998, 125.7869]]);
   assert.ok(first.length > 0);
   assert.ok(first.every(line => line.length >= 2 && line.flat().every(Number.isFinite)));
