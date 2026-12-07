@@ -46,7 +46,8 @@ console.log(draw_svg(polylines));
 - `server.js` serves the minimal local preview and SVG-generation endpoint.
 - `lib/random.js` and `lib/seed.js` own seeded randomness and Perlin noise.
 - `lib/geometry.js` is the geometry API, split into `primitives`, `polygon`, and `polyline` operations.
-- `lib/patterns.js` composes sampling, hatching, and scale-pattern modules; `body.js`, `fins.js`, `head.js`, and `fish.js` assemble the drawing.
+- `lib/patterns.js` composes sampling, hatching, and scale-pattern modules; `body.js`, `fins.js`, and `head.js` provide shape primitives.
+- `lib/fish.js` orchestrates `fish-contour.js`, `fish-fins.js`, and `fish-details.js` to assemble each drawing.
 - `lib/parameters.js` and `lib/binomen.js` create fish parameters and names.
 - `lib/vector-font.js` and `lib/renderers.js` handle lettering and output formats.
 - `lib/create-engine.js` composes those modules into the public API; `lib/cli.js` handles command-line parsing.
