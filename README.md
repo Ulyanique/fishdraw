@@ -32,6 +32,18 @@ console.log(draw_svg(polylines));
 
 `main(seed)` returns an array of polylines. Export helpers include `draw_svg`, `draw_svg_anim`, and `draw_ps`.
 
+## Project layout
+
+- `fishdraw.js` is the backwards-compatible CommonJS entry point and CLI launcher.
+- `lib/random.js` and `lib/seed.js` own seeded randomness and Perlin noise.
+- `lib/geometry.js` contains shared geometry and clipping algorithms.
+- `lib/patterns.js`, `lib/body.js`, `lib/appendages.js`, and `lib/fish.js` build the fish from reusable drawing primitives.
+- `lib/parameters.js` and `lib/binomen.js` create fish parameters and names.
+- `lib/vector-font.js` and `lib/renderers.js` handle lettering and output formats.
+- `lib/create-engine.js` composes those modules into the public API; `lib/cli.js` handles command-line parsing.
+
+The public API and CLI output formats remain compatible with the single-file version.
+
 ## Tests
 
 ```sh
