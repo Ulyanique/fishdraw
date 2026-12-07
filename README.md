@@ -45,7 +45,7 @@ console.log(draw_svg(polylines));
 - `fishdraw.js` is the backwards-compatible CommonJS entry point and CLI launcher.
 - `server.js` serves the minimal local preview and SVG-generation endpoint.
 - `lib/random.js` and `lib/seed.js` own seeded randomness and Perlin noise.
-- `lib/geometry.js` is the geometry API facade. Primitive and polyline operations live in their own modules; polygon intersections, boolean union/bridging, and clipping are separated under `lib/geometry/`.
+- `lib/geometry.js` is the geometry API facade. Primitive operations, polyline sampling, and line simplification live in focused modules; polygon intersections, boolean union/bridging, and clipping are separated under `lib/geometry/`.
 - `lib/patterns.js` composes sampling, hatching, surface textures, and scale-pattern modules; `surface-textures.js` builds veins and dot details, while `scale-mesh.js` builds scale layouts.
 - `lib/body.js` composes the scale and texture variants in `body-scales.js` and `body-textures.js`.
 - `lib/fins.js` composes `fin-a.js`, `fin-b.js`, and `fin-specials.js`; `head.js` assembles head geometry from `head-features.js` and `head-eyes.js` helpers.
