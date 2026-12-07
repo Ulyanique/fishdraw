@@ -831,13 +831,11 @@ function draw_svg_anim(polylines,speed){
       fill="freeze"
       from="${l}" to="${0}" dur="${t}s" 
       begin="${(acc_lengths[i])*speed}s;a${i}.end+${8+speed*total_l-t}s"/>
-    />
     <animate id="b${i}"
       attributeName="stroke-dashoffset" 
       fill="freeze"
       from="${0}" to="${l}" dur="${3}s" 
       begin="${5+speed*total_l}s;b${i}.end+${5+speed*total_l}s"/>
-    />
     </path>`;
   }
   o += `</svg>`;
@@ -2559,7 +2557,7 @@ function str_to_seed(str){
     // }
     n = (n>>>0) % 4294967295;
   }
-  return n;
+  return n || 0x5EED;
 }
 
 function main(seed){
@@ -2569,39 +2567,61 @@ function main(seed){
     seed = name;
   }
   jsr = str_to_seed(seed);
+  // Perlin's lookup table is random too. Rebuild it per drawing so a seed's
+  // result does not depend on which fish was generated earlier in this process.
+  perlin = null;
   let drawing = fish(generate_params());
   return (cleanup(reframe(drawing,20,seed+'.')));
 }
 
 
 if (typeof module != "undefined"){
-  module.exports = {main,generate_params,default_params,fish,reframe,cleanup,draw_svg,binomen,str_to_seed};
+  module.exports = {main,generate_params,default_params,fish,reframe,cleanup,draw_svg,draw_svg_anim,draw_ps,binomen,str_to_seed};
   if (require.main === module) {
-    let seed = undefined;
+    const usage = `Usage: node fishdraw.js [--seed <text>] [--format <svg|smil|json|csv|ps>] [--speed <factor>]\n\nGenerate a seeded procedural fish drawing. Output is written to stdout.\n--speed is a positive drawing-speed factor for animated SVG (default: 1).\n--help      Show this help.`;
+    const fail = message => {
+      console.error(`${message}\n\n${usage}`);
+      process.exitCode = 1;
+    };
+    let seed;
     let format = 'svg';
-    let speed = 0.005;
+    let speedFactor = 1;
+    let help = false;
     for (let i = 2; i < process.argv.length; i++){
-      let a = process.argv[i];
-      if (a == '--seed'){
-        seed = process.argv[i+1];
-      }else if (a == '--format'){
-        format = process.argv[i+1];
-      }else if (a == '--speed'){
-        if (process.argv[i+1] > 0)
-          speed = speed / process.argv[i+1];
+      const arg = process.argv[i];
+      if (arg === '--help' || arg === '-h') {
+        help = true;
+      } else if (arg === '--seed' || arg === '--format' || arg === '--speed') {
+        const value = process.argv[++i];
+        if (value === undefined || value.startsWith('--')) {
+          fail(`Missing value for ${arg}.`);
+          break;
+        }
+        if (arg === '--seed') seed = value;
+        if (arg === '--format') format = value;
+        if (arg === '--speed') speedFactor = Number(value);
+      } else {
+        fail(`Unknown option: ${arg}`);
+        break;
       }
     }
-    let polylines = main(seed);
-    if (format == 'svg'){
-      console.log(draw_svg(polylines));
-    }else if (format == 'json'){
-      console.log(JSON.stringify(polylines));
-    }else if (format == 'smil'){
-      console.log(draw_svg_anim(polylines,speed));
-    }else if (format == 'csv'){
-      console.log(polylines.map(x=>x.flat().join(',')).join('\n'));
-    }else if (format == 'ps'){
-      console.log(draw_ps(polylines));
+    if (help) {
+      console.log(usage);
+    } else if (!process.exitCode) {
+      const formats = ['svg', 'smil', 'json', 'csv', 'ps'];
+      if (!formats.includes(format)) {
+        fail(`Unsupported format: ${format}`);
+      } else if (!Number.isFinite(speedFactor) || speedFactor <= 0) {
+        fail('--speed must be a positive number.');
+      } else {
+        const polylines = main(seed);
+        const output = format === 'svg' ? draw_svg(polylines)
+          : format === 'json' ? JSON.stringify(polylines)
+          : format === 'smil' ? draw_svg_anim(polylines, 0.005 / speedFactor)
+          : format === 'csv' ? polylines.map(line => line.flat().join(',')).join('\n')
+          : draw_ps(polylines);
+        console.log(output);
+      }
     }
   }
 }

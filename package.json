@@ -1,0 +1,13 @@
+{
+  "name": "fishdraw",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Procedurally generated, plotter-friendly fish drawings",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 4173 --bind 0.0.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
