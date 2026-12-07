@@ -14,7 +14,7 @@ Procedurally generated fish drawings. [Demo](https://fishdraw.glitch.me/)
 npm run dev
 ```
 
-This starts the minimal local preview on port `4173`; set `PORT` to use another port. The preview uses the existing generator API and can download the resulting SVG.
+This starts the minimal local preview on port `4173`; set `PORT` to use another port. It starts with a fresh random seed, lets you generate another random fish or reuse a chosen seed, and can download the resulting SVG.
 
 ## Usage
 

@@ -17,6 +17,10 @@ test('seeded drawings are reproducible even after generating another seed', () =
   assert.ok(first.every(line => line.length >= 2 && line.flat().every(Number.isFinite)));
 });
 
+test('different seeds produce different drawings', () => {
+  assert.notDeepEqual(fishdraw.main('random fish one'), fishdraw.main('random fish two'));
+});
+
 test('seed strings map to stable non-zero random states', () => {
   assert.equal(fishdraw.str_to_seed('same'), fishdraw.str_to_seed('same'));
   assert.notEqual(fishdraw.str_to_seed('same'), fishdraw.str_to_seed('different'));
