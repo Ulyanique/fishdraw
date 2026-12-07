@@ -48,7 +48,7 @@ console.log(draw_svg(polylines));
 - `lib/geometry.js` is the geometry API facade. Primitive and polyline operations live in their own modules; polygon intersections, boolean union/bridging, and clipping are separated under `lib/geometry/`.
 - `lib/patterns.js` composes sampling, hatching, and scale-pattern modules; `scale-mesh.js` builds scale layouts.
 - `lib/body.js` composes the scale and texture variants in `body-scales.js` and `body-textures.js`.
-- `lib/fins.js` composes `fin-a.js`, `fin-b.js`, and `fin-specials.js`; `head.js` assembles head geometry from helpers in `head-features.js`.
+- `lib/fins.js` composes `fin-a.js`, `fin-b.js`, and `fin-specials.js`; `head.js` assembles head geometry from `head-features.js` and `head-eyes.js` helpers.
 - `lib/fish.js` orchestrates `fish-contour.js`, `fish-fins.js`, and `fish-details.js` to assemble each drawing.
 - `lib/parameters.js` generates fish parameters from seeded randomness, with baseline values in `lib/parameter-defaults.js`; `lib/binomen.js` generates names from tables in `lib/binomen-data.js`.
 - `lib/vector-font.js` parses the glyph data in `lib/font-data.js`; `lib/renderers.js` composes SVG/SMIL/PostScript exporters with drawing reframe and cleanup modules.
